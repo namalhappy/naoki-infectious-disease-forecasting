@@ -1,0 +1,2 @@
+# Install alongside Stage 1 packages in the existing naoki_forecasting environment.
+statsmodels>=0.14.6,<0.15

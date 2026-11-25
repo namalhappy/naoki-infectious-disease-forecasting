@@ -1,0 +1,20 @@
+{
+  "status": "COMPLETE",
+  "n_unique_origin_dates": 77,
+  "n_after_warmup_origin_horizon_pairs": 364,
+  "n_matched_strategy_forecasts": 2184,
+  "n_weekdays": 7,
+  "n_candidate_models_including_selector": 6,
+  "origin_counts_by_weekday": {
+    "0": 11,
+    "1": 11,
+    "2": 11,
+    "3": 11,
+    "4": 11,
+    "5": 11,
+    "6": 11
+  },
+  "leakage_checks": "PASSED target_dates strictly earlier than decision origins for calibration",
+  "model_policy": "Stage8 unchanged parameters across seven weekly-spaced cohorts",
+  "limitations": "Origin shifts vary initial surveillance history by 0-6 days. Many forecast targets overlap; origins are dependent. Retrospective revised data; rules informed by earlier Mpox inspection; no untouched holdout."
+}

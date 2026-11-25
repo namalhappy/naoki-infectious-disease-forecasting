@@ -1,0 +1,5 @@
+model,trainable_parameters,input_window,hidden_width,output_horizon_max,optimization_epochs,random_seeds
+RNN,5198,7,64,14,200,"7, 42, 123, 314, 2026"
+LSTM,18062,7,64,14,200,"7, 42, 123, 314, 2026"
+StackedLSTM,51342,7,64,14,200,"7, 42, 123, 314, 2026"
+Seq2Seq,34369,7,64,14,200,"7, 42, 123, 314, 2026"

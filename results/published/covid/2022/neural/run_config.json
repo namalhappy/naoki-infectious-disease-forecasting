@@ -1,0 +1,53 @@
+{
+  "source": "mhlw",
+  "start": "2022-03-01",
+  "end": "2022-10-23",
+  "histories": [
+    30,
+    60,
+    90,
+    120
+  ],
+  "horizons": [
+    1,
+    3,
+    5,
+    7,
+    14
+  ],
+  "models": [
+    "RNN",
+    "LSTM",
+    "StackedLSTM",
+    "Seq2Seq"
+  ],
+  "seeds": [
+    42,
+    123,
+    2026,
+    7,
+    314
+  ],
+  "step": 7,
+  "window": 7,
+  "hidden": 64,
+  "dropout": 0.0,
+  "epochs": 200,
+  "batch_size": 16,
+  "lr": 0.001,
+  "weight_decay": 0.001,
+  "max_origins": null,
+  "device_requested": "auto",
+  "device_actual": "cuda",
+  "training_mode": "direct 1..max_horizon outputs; autoregressive Seq2Seq; observed-label masks; fixed epochs",
+  "normalization": "mean/std fit ONLY to each origin/history training period",
+  "metric_protocol": "same origins and target dates as Stage 1/2; raw predictions; no test selection",
+  "n_expected_origins": 15,
+  "torch_version": "2.14.1+cu130",
+  "cuda_compiled": "13.0",
+  "training_fits_complete": 1200,
+  "expected_training_fits": 1200,
+  "n_negative_predictions": 39,
+  "n_failed_fit_attempts": 3,
+  "status": "COMPLETE"
+}

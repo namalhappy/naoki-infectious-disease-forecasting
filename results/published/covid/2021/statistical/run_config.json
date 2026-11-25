@@ -1,0 +1,29 @@
+{
+  "source": "mhlw",
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "histories": [
+    30,
+    60,
+    90,
+    120
+  ],
+  "horizons": [
+    1,
+    3,
+    5,
+    7,
+    14
+  ],
+  "origin_step_days": 7,
+  "search": "quick",
+  "maxiter": 80,
+  "max_origins": null,
+  "allow_nonconverged": false,
+  "total_origins": 34,
+  "failure_count": 0,
+  "statsmodels_selection": "minimum AICc among converged candidates (within model class)",
+  "train_only_scaling": "max(training std, training abs-max/10, 1); invert for forecasts",
+  "negative_predictions": 24,
+  "analysis_status": "COMPLETE"
+}

@@ -1,0 +1,38 @@
+{
+  "status": "COMPLETE",
+  "analysis_type": "exploratory retrospective; not independent validation",
+  "input_sha256": "148d05dbb93359c528500be5aeb4578f6da0b9fe0cc7bf36100a277843690564",
+  "complete_weeks": 34,
+  "observed_peak_week_end": "2022-08-14",
+  "peak_case_count": 7568.0,
+  "phase_labeling": "retrospective peak-centered: growth before peak-2wk, turning peak±2wk, decline after peak+2wk; labels NOT used by models",
+  "phase_origin_counts": {
+    "decline": 14,
+    "growth": 5,
+    "turning": 5
+  },
+  "primary_history_weeks": 8,
+  "primary_n_origins": 24,
+  "paired_history_n_origins": 20,
+  "forecast_horizons_weeks": [
+    1,
+    2,
+    3
+  ],
+  "models": [
+    "weekly_persistence",
+    "weekly_mean_last4",
+    "weekly_local_linear_trend",
+    "weekly_ARIMA_AICc"
+  ],
+  "ARIMA_order_grid": "p,d,q each 0 or 1; AICc selection training-only; converged fits only",
+  "forecast_nonnegative": "all predictions clipped to zero where necessary",
+  "lookahead_check": "PASSED for forecast origin and targets; retrospective phase labels are descriptive only",
+  "limitations": [
+    "8-week history explored in Stage10, not externally pre-registered",
+    "growth-phase test origins few",
+    "target weeks can cross phase boundaries",
+    "retrospectively revised surveillance; not real-time case data",
+    "no formal significance claims; overlapping 1-3 week targets and correlated origins"
+  ]
+}

@@ -1,0 +1,298 @@
+%=================================================================
+\documentclass[forecasting,article,submit,moreauthors]{Definitions/mdpi} 
+
+% MDPI internal commands
+\firstpage{1} 
+\makeatletter 
+\setcounter{page}{\@firstpage} 
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ } 
+\daterevised{ } 
+\dateaccepted{ } 
+\datepublished{ } 
+
+% Additional packages
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+%\usepackage{subcaption}
+%\usepackage{subfig}
+%=================================================================
+% Full title of the paper
+\Title{When Does Model Complexity Help? Benchmarking Infectious Disease Forecasting under Limited Training History, Nonstationarity, and Reporting Artifacts}
+
+% Authors
+\Author{Yukinobu Hoshino $^{1,*}$, Naoki Doi $^{2}$ and Namal Rathnayake $^{3,4}$}
+
+% MDPI internal command: Authors, for metadata in PDF
+\AuthorNames{Yukinobu Hoshino, Naoki Doi and Namal Rathnayake}
+
+% Affiliations / Addresses
+\address{%
+$^{1}$ \quad Faculty of Data \& Innovation, Kochi University of Technology, 2-22 Eikokuji-cho, Kochi 780-8515, Kochi, Japan\\
+$^{2}$ \quad Graduate School of Engineering, Kochi University of Technology, 185 Miyanokuchi, Tosayamada, Kami 782-8502, Kochi, Japan\\
+$^{3}$ \quad Advanced Institute for Marine Ecosystem Change (WPI-AIMEC), Japan Agency for Marine-Earth Science and Technology (JAMSTEC), Yokohama, Kanagawa, Japan\\
+$^{4}$ \quad Graduate School of Science and Engineering, Department of Engineering, Ocean Civil Engineering Program, Kagoshima University, Kagoshima, Japan}
+
+% Contact information of the corresponding author
+\corres{Correspondence: hoshino.yukinobu@kochi-tech.ac.jp}
+
+% Abstract
+\abstract{Forecasting infectious disease incidence from short observational records is challenging because forecast skill depends on model capacity, the relevance of historical observations, and administrative reporting patterns. We conducted a retrospective benchmark using daily reported COVID-19 cases in Japan during three periods in 2020--2022 and global reported Mpox cases in 2022. Statistical, naive, and recurrent neural models were compared using four training-history lengths (30--120 days), five daily forecast horizons (1--14 days), and five neural-network random seeds. We separately assessed model selection, forecast-origin weekday effects, and nonoverlapping weekly Mpox totals. The preferred forecasting configurations differed across the Japanese COVID-19 periods; neither longer history nor greater recurrent-network depth provided consistent gains. In Mpox, 74.1\% of reported daily cases were dated on Mondays, and model comparisons were sensitive to forecast-issuance weekday. In a 24-origin weekly Mpox analysis spanning retrospective growth, turning, and decline phases, a simple trend-extrapolation baseline achieved root mean squared errors of 677, 1013, and 1620 cases at one-, two-, and three-week horizons, respectively, below those of the evaluated ARIMA benchmark. A conservative adaptive selector reduced some severe underpredictions but did not consistently outperform fixed statistical models. These retrospective findings favor phase-aware, reporting-aware comparisons with strong simple baselines; they do not demonstrate prospective forecasting of previously unseen pathogens.}
+
+% Keywords
+\keyword{Epidemiological forecasting; Limited training history; Rolling-origin evaluation; Nonstationarity; Reporting artifacts; Recurrent neural networks; Mpox}
+
+
+\begin{document}
+
+\section{Introduction}
+\label{sec:intro}
+Timely forecasts of reported infectious disease incidence can inform public-health preparedness \cite{reich2019influenza,cramer2022evaluation,funk2019ebola}, yet the usable history at the beginning of a surveillance series is often short, volatile, and affected by changes in testing and reporting practices \cite{morgan2022hub}. These properties create a difficult modeling problem: flexible predictors may capture nonlinear variation but can also be sensitive to unrepresentative historical windows, while strongly constrained statistical models may fail during abrupt turning points. Consequently, model complexity cannot be evaluated independently of the data window and reporting process. Large comparative forecasting exercises also show why simple reference forecasts and reproducible evaluation protocols remain essential \cite{makridakis2020m4,hyndman2006accuracy}.
+
+Comparisons of infectious disease forecasting methods have not established a universally superior model family \cite{dixon2022comparison,sherratt2023europe,babanejaddehaki2025disease}. Approaches based on deep learning and transfer learning may perform well in some settings \cite{roster2022forecasting,hewamalage2021rnn,zeng2023transformers}, but limited-sequence predictive skill remains difficult to guarantee \cite{safta2020predictive}. In addition, daily reported cases are properties of surveillance as well as transmission: administrative aggregation and weekday-specific delays may create predictive patterns that differ from biological incidence; reporting-delay nowcasting studies explicitly model this distinction \cite{bastos2019delays,mcgough2020nowcast,simpson2022weekday}.
+
+Two methodological distinctions are especially consequential. First, a short \emph{rolling training history} at a mature forecast date is not equivalent to forecasting from the first few weeks of a newly observed outbreak. Second, a model selected as the best after viewing test outcomes is a retrospective oracle, not an operational strategy. A credible benchmark must retain the same forecast targets across candidate models, estimate preprocessing parameters using training data alone, and compare methods against fixed simple baselines \cite{tashman2000oos,bergmeir2018cv}.
+
+We examine three questions: (i) how model performance changes with neural architecture and available training history; (ii) how relative accuracy changes between epidemic periods and forecast-issuance weekdays; and (iii) whether conservative online model switching improves accuracy or limits severe underprediction relative to fixed alternatives. The primary evidence comes from three Japanese COVID-19 periods and a separate global Mpox surveillance series. We then analyze nonoverlapping weekly Mpox totals across retrospectively classified epidemic phases. The objective is a reproducible retrospective stress test, \emph{not} a demonstration of prospective prediction for an unknown pathogen. Our contributions are (i) matched-origin comparisons of model capacity, training-history length, and five forecast horizons across three epidemic periods; (ii) an evaluation of reporting-weekday effects and retrospectively defined epidemic regimes using daily and weekly Mpox surveillance data; and (iii) a critical assessment of online model switching against strong fixed benchmarks with explicit attention to severe underprediction.
+
+\section{Study Design and Research Questions}
+\label{sec:research_gap}
+The scientific gap addressed here is the limited understanding of how three interacting design choices---model capacity, relevance of historical training observations, and administrative reporting periodicity---affect comparative forecasting skill. We do not assume a monotonic relationship between either parameter count or training-history length and forecast accuracy. Instead, we evaluate predefined configurations on matched prediction targets and describe the limits of retrospective selection. These design choices follow established distinctions between out-of-sample forecast comparison and retrospective model fit \cite{tashman2000oos,giacomini2006conditional}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig01_study_design.png}
+\caption{Overview of the retrospective benchmarking design. Fixed-length training histories, matched forecast targets, and training-only selection and preprocessing prevent direct use of future labels in model fitting. The weekly Mpox analysis predicts a different target from the daily experiments.}
+\label{fig:study_design}
+\end{figure}
+
+\section{Materials and Methods}
+\label{sec:methodology}
+\subsection{Data sources and target definition}
+\label{sec:data}
+Daily reported confirmed COVID-19 cases for Japan were obtained from the Ministry of Health, Labour and Welfare (MHLW) \cite{mhlw2020covid}; the primary file was \texttt{newly\_confirmed\_cases\_daily.csv}, with date field \texttt{Date} and national daily case-count field \texttt{ALL}. Three retrospective evaluation periods were considered: April--December 2020, January--December 2021, and March--October 2022. They were evaluated as separate periods, not treated as independent novel pathogens. Under the shared maximum training-history requirement, the corresponding comparisons contained 21, 34, and 15 forecast origins, respectively. The broader use of openly shared COVID-19 case repositories has been important for reproducible epidemic tracking, although the present Japanese series was drawn from the national source rather than the Johns Hopkins dataset \cite{dong2020dashboard}.
+
+Global daily reported Mpox cases from May to December 2022 were obtained from the WHO-derived Our World in Data (OWID) public CSV \cite{owid2022mpox}; rows with \texttt{location=World} were selected using the unsmoothed \texttt{new\_cases} column and \texttt{date}. The archived snapshot contained 245 consecutive daily observations, with no missing dates, nonfinite entries, or negative values in the selected series. The data snapshot was retrieved retrospectively and may incorporate later revisions: it is \emph{not} a contemporaneous real-time surveillance vintage. Daily targets are reported counts, not estimated infections by date of disease onset. We also constructed 34 complete nonoverlapping Monday--Sunday reporting weeks without filling partial weeks. Earlier research documents the evolving epidemiology and international spread of Mpox \cite{bunge2022mpox,thornhill2022mpox}. Unlike the present retrospective snapshot experiment, Bleichrodt \emph{et al.} evaluated near-real-time global and country-level Mpox forecasts using sequential surveillance updates \cite{bleichrodt2023mpox}. Our analysis evaluates the stability of relative model rankings and weekday effects; it does not recreate the real-time forecast vintages of that study.
+
+\subsection{Forecast origins, training histories, and models}
+\label{sec:forecasting_protocol}
+For a forecast issued at origin $t$, the daily target is the reported case count $y_{t+h}$ for $h\in\{1,3,5,7,14\}$ days. Models are refitted at common weekly spaced origins using the preceding $L\in\{30,60,90,120\}$ observations. The four histories are compared at the \emph{same} origin dates within each period. Accordingly, the comparison tests the relevance of older information at a fixed decision time; it does not equate a 30-day window with the first 30 days of pathogen emergence. The rolling-origin evaluation design follows established recommendations for forecasting backtests \cite{tashman2000oos,bergmeir2018cv}.
+
+Simple baselines are important in comparative forecasting assessments \cite{makridakis2020m4,hyndman2006accuracy}. The simple daily benchmarks are persistence ($\widehat y_{t+h}=y_t$), weekday seasonal naive forecasting, and the mean of the most recent seven observations. Statistical benchmarks include ARIMA and SARIMA, with restricted candidate orders selected within each training window using the corrected Akaike information criterion (AICc) \cite{akaike1974model,hurvich1989aicc,hyndman2008forecast}. The seven-day seasonal period was considered for SARIMA to represent weekly reporting structure. Specifically, the restricted daily ARIMA grid included $(0,1,0)$, $(1,1,0)$, $(0,1,1)$, and $(1,1,1)$. The daily SARIMA grid combined nonseasonal orders $(0,1,0)$, $(1,1,0)$, and $(0,1,1)$ with either seasonal $(1,0,0)_{7}$ or $(0,1,1)_{7}$. Only converged finite-AICc candidates were eligible; the maximum number of optimizer iterations was 80. Candidate order selection and training-scale transformations used the available training observations only.
+
+The neural architectures are a single-layer RNN, single-layer LSTM, two-layer stacked LSTM, and LSTM encoder--decoder sequence-to-sequence model, representing established sequential-learning approaches \cite{elman1990rnn,hochreiter1997lstm,sutskever2014seq}. Inputs contain seven consecutive reported daily values. The architectures use a hidden width of 64 and were optimized with Adam \cite{kingma2015adam} (learning rate $10^{-3}$, weight decay $10^{-3}$), batch size 16, and 200 fixed epochs. The RNN, LSTM, and stacked LSTM use a single direct 14-output prediction head; the Seq2Seq network generates the 14 future values autoregressively without teacher forcing at inference. Training minimizes a masked, horizon-balanced mean squared error: only observed future labels within the training partition contribute to each horizon's loss, and each horizon's contribution is normalized by its available label count. Input sequences near the training-window endpoint are not allowed to use labels after the forecast origin. Gradients are clipped to unit norm. Trainable parameter counts are 5198 (RNN), 18,062 (LSTM), 51,342 (stacked LSTM), and 34,369 (Seq2Seq); see Supplementary Table S9. All neural models were trained with five initialization seeds (42, 123, 2026, 7, and 314). The neural normalization mean and standard deviation were fitted only to observations in each origin-specific training window (with scale constrained to be at least one), then inverted to obtain predictions in reported-case units. Fixed optimization settings were maintained for the main cross-year comparison rather than tuned on the evaluation targets. The 2022 neural run used PyTorch 2.14.1 with CUDA 13.0, whereas the 2020 and 2021 runs used the same PyTorch version with CUDA 13.2; environment information is retained in the experiment records. The neural implementation uses the PyTorch framework \cite{paszke2019pytorch}.
+
+\subsection{Weekday-balanced Mpox evaluation and weekly sensitivity analysis}
+\label{sec:weekdays}
+The initial Mpox experiment used weekly-spaced forecast origins falling on one weekday. To distinguish model accuracy from weekday-specific reporting structure, we repeated the evaluation in seven separate weekly-spaced cohorts, one for each issuance weekday, retaining the same frozen selector within each cohort. The matched after-warmup daily analysis contained 77 unique origin dates (11 for each weekday) and 364 origin--horizon combinations. Predictions from different cohorts have overlapping target dates and cannot be considered independent replicates. The weekday-cohort design responds to established reporting-cycle and delayed-reporting effects in surveillance series \cite{simpson2022weekday,bastos2019delays}.
+
+The weekly analysis forecasts the total number of reported cases in each complete Monday--Sunday week, at $h\in\{1,2,3\}$ week horizons. Our expanded analysis used 24 common forecast origins and an eight-week training history. Weekly forecasts were obtained from persistence, the mean of the most recent four weeks, a local linear \emph{trend extrapolation}, and ARIMA with orders $p,d,q\in\{0,1\}$ chosen by training-only AICc. The trend baseline was defined by the difference between the means of the most recent two and preceding two weeks:
+\begin{equation}
+\delta_t=\frac{1}{2}\left(\frac{y_t+y_{t-1}}{2}-\frac{y_{t-2}+y_{t-3}}{2}\right),\qquad
+\widehat y_{t+h}=\max\{0,y_t+h\delta_t\}.
+\label{eq:trend}
+\end{equation}
+This is a deterministic local drift rule, \emph{not} a fitted linear regression. Negative weekly predictions were truncated at zero consistently. Epidemic phases were assigned retrospectively for descriptive subgroup analysis: growth before two weeks ahead of the observed peak, turning within two weeks on either side of the peak, and decline thereafter. Phase labels were not used for fitting or selection. A supplementary matched-origin analysis compared eight- and twelve-week ARIMA histories at 20 identical origins.
+
+\subsection{Online selection, safety outcomes, and statistical interpretation}
+\label{sec:selection}
+We evaluated two retrospective online strategies: an \emph{unrestricted recent-error selector} using 27 candidates and a \emph{conservative baseline-anchored selector} using five fixed candidates (persistence, weekday seasonal naive, seven-day mean, 60-day SARIMA, and 60-day RNN). Only target values strictly earlier than the forecast-origin date contributed to conservative model selection. Its anchor was weekday seasonal naive; the first four origins with insufficient matured error history remained on this anchor. At each decision, up to eight latest matured forecasts were considered and at least five were required to evaluate competitors.
+
+Let $e_{j,i}=\widehat y_{j,i}-y_i$ denote candidate $j$'s past forecast errors, and define $w_{j,i}=1.5$ when $e_{j,i}<0$ and $w_{j,i}=1$ otherwise. With $m$ matured scores, the empirical selection loss was
+\begin{equation}
+S_j=\sqrt{\frac{1}{m}\sum_{i=1}^{m}w_{j,i}e_{j,i}^{2}}+0.25\,Q_{0.90}(|e_{j,i}|),
+\label{eq:selector_loss}
+\end{equation}
+where $Q_{0.90}$ is the empirical 90th percentile. A candidate could replace the anchor only if its score was at least 15\% lower and its 90th-percentile absolute error did not exceed 110\% of that of the anchor. For non-naive alternatives, when persistence was at least 25 cases, the ratio $(\widehat y+1)/(\widehat y_{\mathrm{pers}}+1)$ was additionally constrained to $[1/3,3]$. Switching between non-anchor candidates required a further 10\% improvement against the incumbent and a cooldown of two forecast origins. Otherwise, the incumbent or seasonal-naive anchor was retained. All candidate outputs were clipped to zero before scoring and selection. The resulting rolling-error bands use recent errors of the previously chosen model; they are descriptive and are not calibrated conformal prediction intervals.
+
+The unrestricted selector chose the lowest recent mean absolute error among 27 configurations, using three to eight matured outcomes; same-day targets were allowed only under an after-report-issuance assumption. The conservative selector did not use same-day targets. Its settings were explored after inspecting earlier retrospective periods and are therefore not independently validated. Further implementation details and configuration files accompany the code. This comparison distinguishes online choice from retrospective best-of-grid selection \cite{diebold1995accuracy,giacomini2006conditional,ray2023trained}.
+
+We report RMSE, MAE, $R^2$ where informative, forecast bias, and a severe-underprediction indicator defined for actual cases of at least ten when the forecast is below half the observed value. Point and probabilistic forecast evaluation require different loss functions and calibration diagnostics \cite{hyndman2006accuracy,gneiting2007proper,bracher2021interval}. Neural architecture tables pool errors over five initialization seeds at each origin; the adaptive-selector input instead averages neural predictions across seeds. Forecasts were compared on matching target dates, with attention to the dependence of overlapping horizons. Dependence-aware sensitivity analyses resampled the forecast-origin unit using circular moving blocks (three origins for weekly forecasts and the 7-day-spaced COVID-19 origins, seven consecutive origin dates for weekday-balanced daily Mpox). Neural seed-level squared errors were grouped \emph{within} origin before resampling. We calculated exploratory percentile 95\% intervals for relative RMSE reductions using 2500 bootstrap replicates; no multiplicity correction or confirmatory significance test was applied. All model rankings and intervals are exploratory: several choices and the eight-week weekly-history setting were examined after earlier results, and no untouched prospective test set was available. Full forecast-horizon, seed-variability, and safety metrics are provided in Supplementary Tables S1--S10.
+
+\section{Results}
+\label{sec:experiments}
+\subsection{Daily COVID-19 performance depends on both period and history}
+\label{sec:covid_results}
+Five-day forecasting rankings differed between the three Japanese COVID-19 periods (Figure~\ref{fig:covid_heatmap}). Among the six statistical and neural model families compared on matched origins, the lowest RMSE configuration in 2020 was SARIMA using a 90-day history (approximately 222 daily cases). In 2021, 30-day SARIMA achieved the lowest RMSE (approximately 1440); among neural models, the lowest RMSE was obtained by 30-day stacked LSTM (approximately 2131). In 2022, a 120-day single-layer RNN achieved the lowest RMSE (approximately 36,478). These are retrospectively identified minima and should not be interpreted as deployable model-selection decisions. Absolute errors are not directly comparable between years because incidence levels changed markedly. Supplementary Table S1 reports the complete 1-, 3-, 5-, 7-, and 14-day RMSE and MAE results for all six parametric/neural families and training histories. A separate, matched post-warmup analysis across all five horizons is shown in Figure~\ref{fig:all_horizons}; its comparison sample differs from the full-origin architecture benchmark.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig02_covid_model_history_heatmap.png}
+\caption{Five-day RMSE for ARIMA, SARIMA, and four recurrent architectures across training histories of 30--120 days in three Japanese COVID-19 evaluation periods. Each cell is normalized by the lowest RMSE among the six model families and four histories \emph{within that year}; numbers above 1 indicate larger error. Normalization is descriptive and uses a retrospectively determined reference, not an operational baseline.}
+\label{fig:covid_heatmap}
+\end{figure}
+
+Increasing the historical window did not uniformly improve neural forecasting. For example, the 2020 RNN's five-day RMSE increased from approximately 271 to 320 cases between 30 and 120 days; the 2021 stacked LSTM's RMSE increased from approximately 2131 to 2914; and the 2022 RNN's RMSE decreased from approximately 43,421 to 36,478 (Figure~\ref{fig:history_sensitivity}). The pattern is compatible with changes in the relevance of older observations, but it does not prove that nonstationarity or overfitting caused a given model's ranking. Paired origin-block resampling of these history comparisons produced wide exploratory intervals (Supplementary Table S3), highlighting the limited information contributed by 15--34 evaluation origins despite five neural initialization seeds.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig03_covid_history_sensitivity.png}
+\caption{Effect of training history on five-day neural forecasting. Each line is normalized by the corresponding architecture's own 30-day RMSE in that year, using identical forecast origins across histories. Values below 1 favor the longer history; values above 1 indicate worse performance than the 30-day configuration.}
+\label{fig:history_sensitivity}
+\end{figure}
+
+\subsection{Mpox daily reporting introduces a strong weekday dependence}
+\label{sec:mpox_weekday}
+The global Mpox daily reporting series showed a pronounced weekly pattern: 74.1\% of the reported cases in the selected May--December 2022 snapshot were dated on Mondays (Figure~\ref{fig:mpox_reporting}). This concentration means that the evaluation calendar materially changes the target distribution. The weekday-balanced comparison confirmed that the five-day forecast RMSE depended strongly on the origin weekday. For example, Wednesday-origin forecasts have Monday targets and incurred especially high errors under seasonal naive and the conservative selector, whereas a fixed SARIMA configuration was less affected on these targets.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig04_mpox_weekday_reporting.png}
+\caption{Reported-case weekday structure and the sensitivity of five-day predictions to issuance weekday. (A) Daily reports with trailing seven-day mean and Monday observations; (B) mean reported counts by report weekday; (C) matched five-day RMSE by forecast-origin weekday for seasonal naive, 60-day SARIMA, and the conservative selector. The figure concerns \emph{reported} cases rather than onset incidence.}
+\label{fig:mpox_reporting}
+\end{figure}
+
+\subsection{Model rankings change across weekly epidemic phases}
+\label{sec:weekly_phases}
+Weekly aggregation yielded 34 complete reporting weeks, with an observed maximum of 7568 reports in the week ending 14 August 2022. The expanded eight-week-history evaluation used 24 forecast origins, covering five growth, five turning, and fourteen decline origins. For one-week prediction, the local trend baseline had an RMSE of approximately 896 cases in the growth phase and 140 cases in the decline phase, versus approximately 1689 and 313 for ARIMA. Around the turning point, persistence had the lowest of the three compared one-week RMSE values (approximately 1101 cases). Retrospective phase groupings remain small, and targets can cross phase boundaries. In the broader one-week benchmark, local-trend forecasting reduced RMSE by approximately 28.9\% versus eight-week ARIMA, but the exploratory three-origin block-bootstrap interval includes zero (Supplementary Table S3). This comparison therefore supports a descriptive ranking only.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig05_mpox_epidemic_phases.png}
+\caption{Exploratory regime sensitivity for weekly Mpox reported cases. (A) Nonoverlapping weekly totals and retrospective growth, turning, and decline regions based on the observed 14 August peak; (B) one-week RMSE of the local trend rule, persistence, and training-only AICc ARIMA for five, five, and fourteen forecast origins by phase. Phase labels were not available to the models and were used only for stratified description.}
+\label{fig:weekly_phases}
+\end{figure}
+
+Across all 24 common weekly forecast origins, the local trend baseline obtained lower RMSE than persistence and ARIMA at each evaluated horizon (Table~\ref{tab:weekly_main}; Figure~\ref{fig:weekly_benchmark}). At one, two, and three weeks, trend RMSE values were approximately 677, 1013, and 1620; the corresponding ARIMA errors were approximately 952, 1440, and 2796. The earlier decline-only analysis favored ARIMA over persistence, illustrating the effect of excluding growth and turning periods. When histories were compared at 20 identical origins, eight-week ARIMA achieved lower RMSE than twelve-week ARIMA at each horizon (Table~\ref{tab:history_matched}). The eight-week setting had already been explored; neither result constitutes an independently validated optimum.
+
+\begin{table}[H]
+\caption{Weekly reported Mpox cases: overall RMSE from 24 common origins. Lower is better.}
+\label{tab:weekly_main}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Method} & \textbf{1 week} & \textbf{2 weeks} & \textbf{3 weeks}\\
+\midrule
+Local trend extrapolation & \textbf{676.7} & \textbf{1013.1} & \textbf{1619.7}\\
+Persistence & 814.3 & 1240.9 & 1697.0\\
+ARIMA (8-week history) & 951.5 & 1439.7 & 2795.8\\
+Mean of last 4 weeks & 1514.2 & 2007.0 & 2393.8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig06_weekly_benchmark.png}
+\caption{Weekly Mpox forecasting evaluation. (A) RMSE for four methods across 24 common forecast origins using an eight-week history. (B) Matched-origin eight-versus-twelve-week ARIMA sensitivity, each evaluated at the same 20 origins; these two panels have different common-origin samples and their RMSE values should not be directly interchanged.}
+\label{fig:weekly_benchmark}
+\end{figure}
+
+\begin{table}[H]
+\caption{ARIMA training-history sensitivity for weekly Mpox: RMSE across 20 identical forecast origins.}
+\label{tab:history_matched}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+\textbf{History} & \textbf{1 week} & \textbf{2 weeks} & \textbf{3 weeks}\\
+\midrule
+8 weeks & \textbf{614.8} & \textbf{941.9} & \textbf{1279.4}\\
+12 weeks & 856.1 & 1641.5 & 2719.9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Conservative model selection does not establish a universal advantage}
+\label{sec:adaptive_results}
+The unrestricted recent-error selector, which searched a large candidate pool with limited matured error history, produced several extreme misses. A conservative selector reduced some large errors and improved five-day forecasting over the initial selector in each Japanese COVID-19 period, but it did not consistently outperform fixed alternatives (Figure~\ref{fig:adaptive}). In the matched all-weekday Mpox evaluation, five-day RMSE was approximately 39.5 for the conservative selector, 31.0 for fixed 60-day SARIMA, and 64.0 for seasonal naive. The selector was therefore not the most accurate fixed strategy. For five-day forecasts across all 77 Mpox origins, the conservative strategy reduced RMSE relative to seasonal naive by 38.2\% (exploratory 95\% block-bootstrap interval: 18.5--55.5\%), but had 27.3\% higher RMSE than the fixed 60-day SARIMA (relative-reduction interval: $-66.0$ to 3.3\%). It also registered 35 severe-underprediction events across all five daily horizons, compared with 31 for seasonal naive and 52 for SARIMA (Supplementary Table S5). This distinction underscores an accuracy--safety trade-off, not a uniformly safer selector. Five-day rankings alone must not be generalized to other forecast horizons or epidemic regimes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig07_adaptive_accuracy.png}
+\caption{Comparison of unrestricted recent-error and conservative online selection with fixed strategies on matched forecast targets. (A) Five-day Japanese COVID-19 RMSE normalized by seasonal-naive RMSE. (B) Global Mpox five-day RMSE from the 77-origin all-weekday evaluation. (C) Severe-underprediction frequency across all five daily horizons in the same Mpox matched sample. Rules were developed after inspecting retrospective data; no prospective superiority is claimed.}
+\label{fig:adaptive}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig08_all_horizons_comparison.png}
+\caption{Matched post-warmup Japanese COVID-19 comparison across all five daily forecast horizons and three periods. RMSE is normalized by the weekly seasonal-naive RMSE within the same year, horizon, and eligible forecast origins. Lower is better; values above 1 indicate worse accuracy than the fixed seasonal baseline. The candidate pool is fixed for this retrospective comparison; the years previously informed policy development. Detailed numeric values and changing horizon-specific origin counts are provided in Supplementary Table S2.}
+\label{fig:all_horizons}
+\end{figure}
+
+\section{Discussion}
+\label{sec:discussion}
+\subsection{Model capacity and historical information are conditional resources}
+The cross-period results do not support a monotonic relationship between neural architecture depth and forecast accuracy. A compact RNN can outperform recurrent alternatives in one period, while stacked LSTM or SARIMA can be more competitive in another. Likewise, the optimal retrospectively identified training history differs between settings. A longer history can provide additional observations but also introduce observations from different testing policies, reporting patterns, or epidemic phases. These are plausible contributing mechanisms, not causal findings established by the present design. Similar dependence on the evaluation setting has been documented in influenza and COVID-19 forecasting benchmarks \cite{reich2019influenza,cramer2022evaluation,sherratt2023europe}.
+
+\subsection{Reporting artifacts can dominate short-horizon evaluation}
+The Mpox results demonstrate why a weekly-spaced origin design must be evaluated carefully. When every origin shares a weekday, each horizon always targets the same weekday; a reporting artifact can therefore dominate apparent forecasting skill. Evaluating the seven weekday-offset cohorts and aggregating into nonoverlapping weekly totals produced complementary views of the same surveillance process. Neither view reconstructs true infection-onset incidence, and aggregation does not eliminate revisions or delays. Earlier near-real-time Mpox forecasts used sequential dataset releases and forecast weeks in multiple countries \cite{bleichrodt2023mpox}; our revised-snapshot retrospective benchmark tests a different observation process and must not be interpreted as direct evidence of real-time predictive skill. Formal nowcasting frameworks address some aspects of these surveillance delays but were not evaluated here \cite{bastos2019delays,mcgough2020nowcast}.
+
+\subsection{Why adaptive switching may be less reliable than fixed forecasts}
+Online selection is an additional estimation problem. When candidate count is large and the number of matured error observations is small, the apparent best recent model can be unstable. Restrictions on switching and nonnegativity reduced some severe errors, but the conservative selector still fell short of fixed SARIMA at several horizons and did not uniformly reduce severe underpredictions relative to seasonal naive. This negative result argues for treating strong fixed baselines as mandatory comparisons, not assuming adaptive selection is beneficial simply because model rankings vary retrospectively. Recent epidemic ensemble studies similarly emphasize that changes in component-model performance complicate model combination and selection \cite{ray2023trained,cramer2022evaluation}.
+
+\subsection{Scope, uncertainty, and limitations}
+The experiments are retrospective, rely on revised reported-case records rather than true real-time vintages, and cover only one country for COVID-19 and a global aggregate for Mpox. Several candidate configurations and history lengths were examined on the same periods before the final comparisons. The 2020, 2021, and 2022 results consequently support descriptive robustness checks, not independent external confirmation of a selected rule. In the weekly regime analysis, there are only five origins each in growth and turning phases; neighboring forecast targets and multiple horizons overlap. The onset-prefix experiment contains one origin per available-history milestone and cannot identify a universal calendar threshold for switching architectures. Finally, the exploratory rolling residual bands did not achieve consistently reliable nominal interval coverage; no formal uncertainty-calibration guarantee is asserted. The appended moving-block bootstrap intervals are exploratory because block size choices are approximate, evaluation periods were previously inspected, and multiple comparisons were made. The study also does not include an exponential-smoothing (ETS/Holt) or modern linear neural comparator (such as DLinear), which would strengthen the breadth of comparison. We report this as a remaining benchmark limitation rather than introducing unperformed experiments. There are approaches to uncertainty quantification under time-varying distributions, including adaptive conformal inference and methods beyond exchangeability, but these were not implemented or validated in the present study \cite{gibbs2021adaptive,barber2023exchange}.
+
+Future research should use archived real-time surveillance vintages, multiple independently defined outbreak episodes and countries, and protocols frozen before test inspection. Decision-aware evaluation should distinguish absolute forecasting accuracy from underprediction risk and interval sharpness. Mechanistic covariates, reporting-delay nowcasting, and transfer methods remain important alternatives but are not evaluated as validated solutions here.
+
+\section{Conclusions}
+\label{sec:conclusion}
+Across multiple Japanese COVID-19 periods and a global Mpox surveillance series, neither greater recurrent-network capacity nor a longer historical training window guaranteed lower forecast error. Differences between epidemic phases and strong weekday reporting patterns materially affected model comparisons. A simple local trend rule outperformed the evaluated weekly ARIMA configurations over the expanded retrospective Mpox regime comparison, whereas conservative adaptive switching did not consistently improve on fixed SARIMA. These findings support leakage-aware, phase-aware, and reporting-aware benchmarks with strong naive baselines. They do not establish a universally optimal model or a validated staged forecasting architecture for previously unseen pathogens.
+
+\vspace{6pt}
+% IMPORTANT: confirm individual CRediT contributions with all authors before submission.
+\authorcontributions{Conceptualization, N.R.; methodology, N.R.; software, N.R.; validation, N.R.; formal analysis, N.R.; investigation, N.R.; data curation, N.D.; visualization, N.R.; writing---original draft preparation, N.R.; writing---review and editing, N.R.; supervision, Y.H. All authors have read and agreed to the published version of the manuscript.}
+% REQUIRED AUTHOR CHECK BEFORE SUBMISSION: confirm dedicated grants and institutional/WPI acknowledgments.
+\funding{This research received no dedicated external project funding.}
+\institutionalreview{Not applicable; this study analyzes publicly available aggregated surveillance data.}
+\informedconsent{Not applicable.}
+\dataavailability{Japanese reported COVID-19 data were obtained from the Ministry of Health, Labour and Welfare of Japan \cite{mhlw2020covid}. Global Mpox reported daily-case data were obtained from the Our World in Data WHO-derived archive \cite{owid2022mpox}; the archived source CSV has SHA-256 fingerprint \texttt{2764761fd455f9fb295101129b10e37cf1f4e7acf1ae3c779b6f6d2b25b2c927}. The associated supplementary reproducibility package contains the analysis scripts, configuration manifests, forecast-level outputs, and figure-generation code. A permanent public archive identifier should be added to the final submission version.}
+% REQUIRED AUTHOR CHECK: add institutional computing support acknowledgment if needed.
+\acknowledgments{The authors have no additional acknowledgments.}
+\conflictsofinterest{The authors declare no conflict of interest.}
+
+\reftitle{References}
+\begin{thebibliography}{999}
+\bibitem{reich2019influenza} Reich, N.G.; et al. A collaborative multiyear, multimodel assessment of seasonal influenza forecasting in the United States. {\em Proc. Natl. Acad. Sci. USA} {\bf 2019}, {\em 116}, 2802--2804. doi:10.1073/pnas.1822167116.
+\bibitem{cramer2022evaluation} Cramer, E.Y.; et al. Evaluation of individual and ensemble probabilistic forecasts of COVID-19 mortality in the United States. {\em Proc. Natl. Acad. Sci. USA} {\bf 2022}, {\em 119}, e2113561119. doi:10.1073/pnas.2113561119.
+\bibitem{funk2019ebola} Funk, S.; Camacho, A.; Kucharski, A.J.; et al. Assessing the performance of real-time epidemic forecasts: A case study of Ebola in the Western Area region of Sierra Leone, 2014--15. {\em PLoS Comput. Biol.} {\bf 2019}, {\em 15}, e1006785. doi:10.1371/journal.pcbi.1006785.
+\bibitem{morgan2022hub} Morgan, O.; Pebody, R. The WHO Hub for Pandemic and Epidemic Intelligence supporting better preparedness for future health emergencies. {\em Eurosurveillance} {\bf 2022}, {\em 27}, 2200385.
+\bibitem{hyndman2006accuracy} Hyndman, R.J.; Koehler, A.B. Another look at measures of forecast accuracy. {\em Int. J. Forecast.} {\bf 2006}, {\em 22}, 679--688. doi:10.1016/j.ijforecast.2006.03.001.
+\bibitem{makridakis2020m4} Makridakis, S.; Spiliotis, E.; Assimakopoulos, V. The M4 Competition: 100,000 time series and 61 forecasting methods. {\em Int. J. Forecast.} {\bf 2020}, {\em 36}, 54--74. doi:10.1016/j.ijforecast.2019.04.014.
+\bibitem{dixon2022comparison} Dixon, S.; Keshavamurthy, R.; Farber, D.; et al. A comparison of infectious disease forecasting methods across locations, diseases, and time. {\em Pathogens} {\bf 2022}, {\em 11}, 185.
+\bibitem{babanejaddehaki2025disease} Babanejaddehaki, G.; An, A.; Papagelis, M. Disease outbreak detection and forecasting: A review of methods and data sources. {\em ACM Transactions on Computing for Healthcare} {\bf 2025}, {\em 6}, 1--40.
+\bibitem{sherratt2023europe} Sherratt, K.; et al. Predictive performance of multi-model ensemble forecasts of COVID-19 across European nations. {\em eLife} {\bf 2023}, {\em 12}, e81916. doi:10.7554/eLife.81916.
+\bibitem{roster2022forecasting} Roster, K.; Connaughton, C.; Rodrigues, F. Forecasting new diseases in low-data settings using transfer learning. {\em Chaos, Solitons \& Fractals} {\bf 2022}, {\em 160}, 112306.
+\bibitem{hewamalage2021rnn} Hewamalage, H.; Bergmeir, C.; Bandara, K. Recurrent neural networks for time series forecasting: Current status and future directions. {\em Int. J. Forecast.} {\bf 2021}, {\em 37}, 388--427. doi:10.1016/j.ijforecast.2020.06.008.
+\bibitem{zeng2023transformers} Zeng, A.; Chen, M.; Zhang, L.; Xu, Q. Are transformers effective for time series forecasting? In {\em Proceedings of the AAAI Conference on Artificial Intelligence}; 2023; Volume 37, pp. 11121--11128. doi:10.1609/aaai.v37i9.26317.
+\bibitem{safta2020predictive} Safta, C.; Lee, K.; Ray, J. Predictive skill of deep learning models trained on limited sequence data. {\em Sandia National Laboratories Technical Report} {\bf 2020}, doi:10.2172/1688570.
+\bibitem{bastos2019delays} Bastos, L.S.; Economou, T.; Gomes, M.F.C.; et al. A modelling approach for correcting reporting delays in disease surveillance data. {\em Stat. Med.} {\bf 2019}, {\em 38}, 4363--4377. doi:10.1002/sim.8303.
+\bibitem{mcgough2020nowcast} McGough, S.F.; Johansson, M.A.; Lipsitch, M.; Menzies, N.A. Nowcasting by Bayesian smoothing: A flexible, generalizable model for real-time epidemic tracking. {\em PLoS Comput. Biol.} {\bf 2020}, {\em 16}, e1007735. doi:10.1371/journal.pcbi.1007735.
+\bibitem{simpson2022weekday} Simpson, R.B.; Lauren, B.N.; Schipper, K.H.; McCann, J.C.; Tarnas, M.C.; Naumova, E.N. Critical periods, critical time points and day-of-the-week effects in COVID-19 surveillance data: An example in Middlesex County, Massachusetts, USA. {\em Int. J. Environ. Res. Public Health} {\bf 2022}, {\em 19}, 1321. doi:10.3390/ijerph19031321.
+\bibitem{tashman2000oos} Tashman, L.J. Out-of-sample tests of forecasting accuracy: An analysis and review. {\em Int. J. Forecast.} {\bf 2000}, {\em 16}, 437--450.
+\bibitem{bergmeir2018cv} Bergmeir, C.; Hyndman, R.J.; Koo, B. A note on the validity of cross-validation for evaluating autoregressive time series prediction. {\em Comput. Stat. Data Anal.} {\bf 2018}, {\em 120}, 70--83. doi:10.1016/j.csda.2017.11.003.
+\bibitem{giacomini2006conditional} Giacomini, R.; White, H. Tests of conditional predictive ability. {\em Econometrica} {\bf 2006}, {\em 74}, 1545--1578. doi:10.1111/j.1468-0262.2006.00718.x.
+\bibitem{mhlw2020covid} Ministry of Health, Labour and Welfare of Japan. Visualizing the Data on COVID-19 Infections in Japan. Available online: \url{https://www.mhlw.go.jp/stf/covid-19/open-data.html} (accessed on 29 June 2026).
+\bibitem{dong2020dashboard} Dong, E.; Du, H.; Gardner, L. An interactive web-based dashboard to track COVID-19 in real time. {\em Lancet Infect. Dis.} {\bf 2020}, {\em 20}, 533--534. doi:10.1016/S1473-3099(20)30120-1.
+\bibitem{owid2022mpox} Our World in Data. Mpox data repository (WHO-derived global daily case series). Available online: \url{https://github.com/owid/monkeypox} (snapshot retrieved on 23 November 2026; exact CSV fingerprint supplied in the Data Availability Statement).
+\bibitem{bunge2022mpox} Bunge, E.M.; Hoet, B.; Chen, L.; et al. The changing epidemiology of human monkeypox---A potential threat? A systematic review. {\em PLoS Negl. Trop. Dis.} {\bf 2022}, {\em 16}, e0010141. doi:10.1371/journal.pntd.0010141.
+\bibitem{thornhill2022mpox} Thornhill, J.P.; et al. Monkeypox virus infection in humans across 16 countries---April--June 2022. {\em N. Engl. J. Med.} {\bf 2022}, {\em 387}, 679--691. doi:10.1056/NEJMoa2207323.
+\bibitem{bleichrodt2023mpox} Bleichrodt, A.; Dahal, S.; Maloney, K.; Casanova, L.; Luo, R.; Chowell, G. Real-time forecasting the trajectory of monkeypox outbreaks at the national and global levels, July--October 2022. {\em BMC Med.} {\bf 2023}, {\em 21}, 19. doi:10.1186/s12916-022-02725-2.
+\bibitem{akaike1974model} Akaike, H. A new look at the statistical model identification. {\em IEEE Trans. Autom. Control} {\bf 1974}, {\em 19}, 716--723. doi:10.1109/TAC.1974.1100705.
+\bibitem{hurvich1989aicc} Hurvich, C.M.; Tsai, C.-L. Regression and time series model selection in small samples. {\em Biometrika} {\bf 1989}, {\em 76}, 297--307. doi:10.1093/biomet/76.2.297.
+\bibitem{hyndman2008forecast} Hyndman, R.J.; Khandakar, Y. Automatic time series forecasting: The forecast package for R. {\em J. Stat. Softw.} {\bf 2008}, {\em 27}, 1--22. doi:10.18637/jss.v027.i03.
+\bibitem{elman1990rnn} Elman, J.L. Finding structure in time. {\em Cogn. Sci.} {\bf 1990}, {\em 14}, 179--211. doi:10.1207/s15516709cog1402\_1.
+\bibitem{hochreiter1997lstm} Hochreiter, S.; Schmidhuber, J. Long short-term memory. {\em Neural Comput.} {\bf 1997}, {\em 9}, 1735--1780. doi:10.1162/neco.1997.9.8.1735.
+\bibitem{sutskever2014seq} Sutskever, I.; Vinyals, O.; Le, Q.V. Sequence to sequence learning with neural networks. In {\em Advances in Neural Information Processing Systems}; 2014; Volume 27.
+\bibitem{kingma2015adam} Kingma, D.P.; Ba, J. Adam: A method for stochastic optimization. In {\em Proceedings of the International Conference on Learning Representations}; 2015.
+\bibitem{paszke2019pytorch} Paszke, A.; et al. PyTorch: An imperative style, high-performance deep learning library. In {\em Advances in Neural Information Processing Systems}; 2019; Volume 32.
+\bibitem{ray2023trained} Ray, E.L.; et al. Comparing trained and untrained probabilistic ensemble forecasts of COVID-19 cases and deaths in the United States. {\em Int. J. Forecast.} {\bf 2023}, {\em 39}, 1366--1383. doi:10.1016/j.ijforecast.2022.06.005.
+\bibitem{diebold1995accuracy} Diebold, F.X.; Mariano, R.S. Comparing predictive accuracy. {\em J. Bus. Econ. Stat.} {\bf 1995}, {\em 13}, 253--263. doi:10.1080/07350015.1995.10524599.
+\bibitem{bracher2021interval} Bracher, J.; Ray, E.L.; Gneiting, T.; Reich, N.G. Evaluating epidemic forecasts in an interval format. {\em PLoS Comput. Biol.} {\bf 2021}, {\em 17}, e1008618. doi:10.1371/journal.pcbi.1008618.
+\bibitem{gneiting2007proper} Gneiting, T.; Raftery, A.E. Strictly proper scoring rules, prediction, and estimation. {\em J. Am. Stat. Assoc.} {\bf 2007}, {\em 102}, 359--378. doi:10.1198/016214506000001437.
+\bibitem{gibbs2021adaptive} Gibbs, I.; Cand\`es, E. Adaptive conformal inference under distribution shift. In {\em Advances in Neural Information Processing Systems}; 2021; Volume 34.
+\bibitem{barber2023exchange} Barber, R.F.; Cand\`es, E.J.; Ramdas, A.; Tibshirani, R.J. Conformal prediction beyond exchangeability. {\em Ann. Stat.} {\bf 2023}, {\em 51}, 816--845. doi:10.1214/23-AOS2276.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,10 @@
+name: naoki_forecasting_public
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -r requirements.txt
+# Install a suitable PyTorch CUDA wheel separately for GPU training:
+# https://pytorch.org/get-started/locally/

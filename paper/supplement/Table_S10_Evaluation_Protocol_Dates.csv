@@ -1,0 +1,6 @@
+setting,first_origin,last_origin,origin_count,histories,horizons,warmup,notes
+Japan COVID-19 2020 daily,2020-07-29,2020-12-16,21,"30, 60, 90, 120 days","1, 3, 5, 7, 14 days",not applicable for fixed-model main benchmark,common origins; retrospective revised record
+Japan COVID-19 2021 daily,2021-04-30,2021-12-17,34,"30, 60, 90, 120 days","1, 3, 5, 7, 14 days",not applicable for fixed-model main benchmark,common origins; retrospective revised record
+Japan COVID-19 2022 daily,2022-06-28,2022-10-04,15,"30, 60, 90, 120 days","1, 3, 5, 7, 14 days",not applicable for fixed-model main benchmark,common origins; retrospective revised record
+Global Mpox daily after conservative-selector warmup,2022-10-02,2022-12-17,77,"30, 60, 90, 120 days; selector candidates fixed 60-day history","1, 3, 5, 7, 14 days",5 matured previous forecasts required in each weekly cohort,"77 distinct dates, 11 for each weekday; origins/targets correlated"
+Global Mpox weekly 8-week history,2022-06-26,2022-12-04,24,8 weeks,"1, 2, 3 weeks",8 complete weekly history observations before each origin,phase groups assigned retrospectively

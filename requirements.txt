@@ -1,0 +1,7 @@
+# Tested with Python 3.11. CUDA-enabled PyTorch is installed separately when needed.
+numpy>=1.26,<3
+pandas>=2.2,<3
+scipy>=1.13,<2
+statsmodels>=0.14,<0.15
+scikit-learn>=1.5,<2
+matplotlib>=3.8,<4

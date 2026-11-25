@@ -1,0 +1,3 @@
+# Stage 3 uses numpy and pandas from Stage 1 and adds PyTorch.
+# Install PyTorch separately using official CUDA wheel selector:
+# https://pytorch.org/get-started/locally/

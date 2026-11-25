@@ -1,0 +1,34 @@
+# Development and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+.vscode/
+.idea/
+# Source data / site-specific local directories (not included by default)
+data/COVID-19/
+data/Mpox/raw/
+data/Mpox/prepared/
+data/raw/
+results/tmp/
+results/runs/
+results/smoke/
+results/reproduced/
+*.pt
+*.pth
+*.ckpt
+# LaTeX build intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+# System
+.DS_Store
+Thumbs.db

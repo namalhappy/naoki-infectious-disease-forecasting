@@ -1,0 +1,20 @@
+{
+  "research_status": "external mpox retrospective data snapshot; 2022 WHO-derived revisions NOT an as-of-vintage real-time archive",
+  "disease": "mpox",
+  "location": "World",
+  "date_range": [
+    "2022-05-01",
+    "2022-12-31"
+  ],
+  "data_sha256": "2764761fd455f9fb295101129b10e37cf1f4e7acf1ae3c779b6f6d2b25b2c927",
+  "adapter_sha256": "69191d0b3bb27028f773ca1e4bc6684ace2391b3565b26ced4121fd2f702f78d",
+  "stage8_policy": "unchanged Stage 8 fixed defaults",
+  "n_total_decisions": 80,
+  "n_after_warmup": 52,
+  "n_horizons": 5,
+  "n_missing_matched_controls": 0,
+  "temporal_leakage_checks": "PASSED",
+  "interval_interpretation": "Exploratory rolling bands, not calibrated 90% intervals",
+  "bootstrap_interpretation": "Exploratory circular 3-origin block bootstrap; no multiple-testing correction; small samples",
+  "data_limitations": "Reported-case dates reflect surveillance process, delays and revision; historic record is retrospective, not contemporaneously available vintage."
+}

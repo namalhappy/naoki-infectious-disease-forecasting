@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{booktabs,longtable,array,amsmath,hyperref}
+\usepackage[T1]{fontenc}
+\title{Supplementary Information\\\large When Does Model Complexity Help?}
+\author{Yukinobu Hoshino, Naoki Doi, Namal Rathnayake}
+\date{25 November 2026 -- exploratory retrospective benchmark}
+\begin{document}
+\maketitle
+\section*{Supplementary file inventory}
+This supplement accompanies the revised MDPI \emph{Forecasting} manuscript. The full numeric tables are delivered as independent machine-readable CSVs; the compact tables below summarize critical design choices and matched comparisons. All computations were exploratory, with no prospective holdout or correction for multiplicity.
+\begin{description}
+\item[Table S1.] All daily COVID-19 statistical and neural configurations by year, history and horizon (RMSE, MAE, $R^2$).
+\item[Table S2.] COVID-19 fixed and adaptive strategies compared at identical post-warmup origins across all five horizons.
+\item[Table S3.] Origin-block bootstrap of paired RMSE reductions.
+\item[Table S4.] Mpox weekday-specific metrics across all horizons.
+\item[Table S5.] Mpox matched accuracy and severe-underprediction metrics.
+\item[Table S6.] Mpox weekly phase-stratified statistics.
+\item[Table S7.] Mpox weekly ARIMA matched-history sensitivity.
+\item[Table S8.] Surveillance-onset prefix experiment (one forecast origin at each milestone).
+\item[Table S9.] Neural architecture parameter counts.
+\item[Table S10.] Exact period dates, origins, horizons, and selection warmup rules.
+\end{description}
+\section*{S1. Model implementation specifications}
+
+\begin{tabular}{lrrrr}\toprule Architecture & Trainable parameters & Window & Hidden width & Max daily horizon\\\midrule
+RNN & 5,198 & 7 & 64 & 14\\
+LSTM & 18,062 & 7 & 64 & 14\\
+StackedLSTM & 51,342 & 7 & 64 & 14\\
+Seq2Seq & 34,369 & 7 & 64 & 14\\
+\bottomrule\end{tabular}
+\par\medskip\noindent All four architectures used 200 fixed Adam epochs, batch size 16, hidden width 64, and five random seeds. The networks were fit separately for each common origin and each rolling-history length.
+\section*{S2. Evaluation schedules}
+\begin{longtable}{p{31mm}p{27mm}p{27mm}rp{52mm}}
+\toprule Setting & First origin & Last origin & $n$ & Horizon specification\\\midrule\endhead
+Japan COVID-19 2020 daily & 2020-07-29 & 2020-12-16 & 21 & 1, 3, 5, 7, 14 days\\
+Japan COVID-19 2021 daily & 2021-04-30 & 2021-12-17 & 34 & 1, 3, 5, 7, 14 days\\
+Japan COVID-19 2022 daily & 2022-06-28 & 2022-10-04 & 15 & 1, 3, 5, 7, 14 days\\
+Global Mpox daily after conservative-selector warmup & 2022-10-02 & 2022-12-17 & 77 & 1, 3, 5, 7, 14 days\\
+Global Mpox weekly 8-week history & 2022-06-26 & 2022-12-04 & 24 & 1, 2, 3 weeks\\
+\bottomrule\end{longtable}
+\noindent The main daily benchmark uses all eligible common origins; post-warmup adaptive comparisons use fewer origins. Weekly and daily outcomes are different targets and their RMSE values are not directly comparable. The 2022 Mpox record is a retrospectively revised data snapshot, not a real-time vintage.
+\section*{S3. Paired origin-block bootstrap results}
+\noindent Relative RMSE reduction equals $100(1-\mathrm{RMSE}_{\rm first}/\mathrm{RMSE}_{\rm second})$. Positive values favor the first-listed method. The 95\% limits are percentile intervals from 2,500 circular-block resamples, not adjusted for the number of comparisons. Neural seed outcomes were grouped within forecast origins rather than resampled as independent cases.
+\small
+\begin{longtable}{p{25mm}p{60mm}r r r r}
+\toprule Dataset & Pair & Origins & Reduction (\%) & 2.5\% & 97.5\%\\\midrule\endhead
+COVID 2020 & RNN 30d vs RNN 120d (5 days) & 21 & 15.2 & -1.7 & 29.5\\
+COVID 2021 & StackedLSTM 30d vs StackedLSTM 120d (5 days) & 34 & 26.9 & -12.0 & 46.3\\
+COVID 2022 & RNN 120d vs RNN 30d (5 days) & 15 & 16.0 & -38.6 & 40.9\\
+COVID 2020 & RNN 120d vs LSTM 120d (5 days) & 21 & 16.9 & -0.1 & 28.1\\
+COVID 2021 & RNN 120d vs LSTM 120d (5 days) & 34 & 15.9 & -2.9 & 25.7\\
+COVID 2022 & RNN 120d vs LSTM 120d (5 days) & 15 & 16.6 & 5.4 & 23.5\\
+Mpox daily & stage8\_conservative vs seasonal\_naive\_7 (1 days) & 77 & 1.6 & -0.3 & 8.0\\
+Mpox daily & stage8\_conservative vs SARIMA\_h60 (1 days) & 77 & -86.3 & -170.8 & -40.8\\
+Mpox daily & stage8\_conservative vs seasonal\_naive\_7 (3 days) & 77 & 10.3 & 0.9 & 32.0\\
+Mpox daily & stage8\_conservative vs SARIMA\_h60 (3 days) & 77 & -62.3 & -115.1 & -17.0\\
+Mpox daily & stage8\_conservative vs seasonal\_naive\_7 (5 days) & 77 & 38.2 & 18.5 & 55.5\\
+Mpox daily & stage8\_conservative vs SARIMA\_h60 (5 days) & 77 & -27.3 & -66.0 & 3.3\\
+Mpox daily & stage8\_conservative vs seasonal\_naive\_7 (7 days) & 70 & 42.9 & 27.8 & 53.5\\
+Mpox daily & stage8\_conservative vs SARIMA\_h60 (7 days) & 70 & -5.1 & -14.8 & 1.6\\
+Mpox daily & stage8\_conservative vs seasonal\_naive\_7 (14 days) & 63 & 64.1 & 51.9 & 76.6\\
+Mpox daily & stage8\_conservative vs SARIMA\_h60 (14 days) & 63 & -1.1 & -8.0 & 3.5\\
+Mpox weekly & local trend vs weekly\_persistence (1 weeks) & 24 & 16.9 & -11.4 & 54.9\\
+Mpox weekly & local trend vs weekly\_ARIMA\_AICc (1 weeks) & 24 & 28.9 & -14.5 & 56.6\\
+Mpox weekly & local trend vs weekly\_persistence (2 weeks) & 24 & 18.4 & -32.0 & 68.9\\
+Mpox weekly & local trend vs weekly\_ARIMA\_AICc (2 weeks) & 24 & 29.6 & -47.7 & 76.7\\
+Mpox weekly & local trend vs weekly\_persistence (3 weeks) & 24 & 4.6 & -58.4 & 61.0\\
+Mpox weekly & local trend vs weekly\_ARIMA\_AICc (3 weeks) & 24 & 42.1 & -61.3 & 80.7\\
+\bottomrule\end{longtable}\normalsize
+\noindent Blocks contain three forecast origins for each COVID-19 year and the weekly Mpox analysis and seven consecutive daily origin dates for the weekday-balanced Mpox sample. Adjacent origins and overlapping forecast targets remain statistically dependent. These bootstrap intervals are descriptive only.
+\section*{S4. Severe-underprediction definition and results}
+Severe underprediction was defined as an actual count $y\geq10$ paired with a forecast $\hat y<0.5y$. In the 77-origin five-horizon Mpox matched panel, each fixed strategy and the conservative strategy contributes 364 forecast records.\par\medskip
+\begin{tabular}{lrrr}\toprule Strategy & Forecasts & Severe misses & Rate (\%)\\\midrule
+seasonal\_naive\_7 & 364 & 31 & 8.5\\
+SARIMA\_h60 & 364 & 52 & 14.3\\
+RNN\_h60 & 364 & 32 & 8.8\\
+stage8\_conservative & 364 & 35 & 9.6\\
+\bottomrule\end{tabular}
+\section*{S5. Reproducibility and unresolved submission items}
+The bundled analysis source verifies the Mpox daily target values against the unmodified prepared case-count series, computes model/horizon tables from recorded forecasts, and performs origin-based paired block bootstrap. Independent re-execution requires the archived MHLW CSV, the exact OWID snapshot with SHA-256 fingerprint from the manuscript, and all original training and statistical-forecast scripts and configurations. A public repository DOI is not assigned in this draft.
+
+Author contributions, funding and acknowledgments should be approved by all three authors prior to the final submission. There is no claim that ETS, Holt, DLinear, or country-specific external validation experiments were conducted.
+\end{document}

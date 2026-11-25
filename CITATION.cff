@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript and this software release. Add a repository DOI after archiving the release."
+title: "Naoki: Reproducible Benchmarking of Infectious Disease Forecasting Under Limited History and Reporting Artifacts"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Rathnayake
+    given-names: Namal
+  - family-names: Doi
+    given-names: Naoki
+  - family-names: Hoshino
+    given-names: Yukinobu
+keywords:
+  - infectious disease forecasting
+  - COVID-19
+  - mpox
+  - rolling-origin evaluation
+  - ARIMA
+  - SARIMA
+  - recurrent neural networks
+  - forecasting reproducibility

@@ -1,0 +1,264 @@
+{
+  "assembled_sources": [
+    {
+      "archive": "Naoki_Stage1_Starter.zip",
+      "original": "Naoki/README_START_HERE.md",
+      "new_path": "docs/stage_notes/stage01_README_START_HERE.md"
+    },
+    {
+      "archive": "Naoki_Stage1_Starter.zip",
+      "original": "Naoki/codes/00_check_environment.py",
+      "new_path": "codes/00_check_environment.py"
+    },
+    {
+      "archive": "Naoki_Stage1_Starter.zip",
+      "original": "Naoki/codes/01_audit_data.py",
+      "new_path": "codes/01_audit_data.py"
+    },
+    {
+      "archive": "Naoki_Stage1_Starter.zip",
+      "original": "Naoki/codes/02_run_baselines.py",
+      "new_path": "codes/02_run_baselines.py"
+    },
+    {
+      "archive": "Naoki_Stage1_Starter.zip",
+      "original": "Naoki/codes/common.py",
+      "new_path": "codes/common.py"
+    },
+    {
+      "archive": "Naoki_Stage1_Starter.zip",
+      "original": "Naoki/requirements_stage1.txt",
+      "new_path": "docs/stage_notes/stage01_requirements_stage1.txt"
+    },
+    {
+      "archive": "Naoki_Stage2_ARIMA_SARIMA.zip",
+      "original": "codes/03_run_statistical.py",
+      "new_path": "codes/03_run_statistical.py"
+    },
+    {
+      "archive": "Naoki_Stage2_ARIMA_SARIMA.zip",
+      "original": "requirements_stage2.txt",
+      "new_path": "docs/stage_notes/stage02_requirements_stage2.txt"
+    },
+    {
+      "archive": "Naoki_Stage2_ARIMA_SARIMA.zip",
+      "original": "README_STEP2.md",
+      "new_path": "docs/stage_notes/stage02_README_STEP2.md"
+    },
+    {
+      "archive": "Naoki_Stage3_PyTorch_Neural.zip",
+      "original": "requirements_stage3.txt",
+      "new_path": "docs/stage_notes/stage03_requirements_stage3.txt"
+    },
+    {
+      "archive": "Naoki_Stage3_PyTorch_Neural.zip",
+      "original": "README_STAGE3.md",
+      "new_path": "docs/stage_notes/stage03_README_STAGE3.md"
+    },
+    {
+      "archive": "Naoki_Stage3_PyTorch_Neural.zip",
+      "original": "codes/05_check_gpu.py",
+      "new_path": "codes/05_check_gpu.py"
+    },
+    {
+      "archive": "Naoki_Stage3_PyTorch_Neural.zip",
+      "original": "codes/04_run_neural.py",
+      "new_path": "codes/04_run_neural.py"
+    },
+    {
+      "archive": "Naoki_Stage4_Robustness_Analysis.zip",
+      "original": "codes/06_analyse_robustness.py",
+      "new_path": "codes/06_analyse_robustness.py"
+    },
+    {
+      "archive": "Naoki_Stage4_Robustness_Analysis.zip",
+      "original": "README_STAGE4.md",
+      "new_path": "docs/stage_notes/stage04_README_STAGE4.md"
+    },
+    {
+      "archive": "Naoki_Stage5_Preflight.zip",
+      "original": "codes/07_preflight_periods.py",
+      "new_path": "codes/07_preflight_periods.py"
+    },
+    {
+      "archive": "Naoki_Stage5_Preflight.zip",
+      "original": "README_STAGE5_PREFLIGHT.md",
+      "new_path": "docs/stage_notes/stage05_README_STAGE5_PREFLIGHT.md"
+    },
+    {
+      "archive": "Naoki_Stage7_Adaptive_Onset.zip",
+      "original": "codes/08_adaptive_selection.py",
+      "new_path": "codes/08_adaptive_selection.py"
+    },
+    {
+      "archive": "Naoki_Stage7_Adaptive_Onset.zip",
+      "original": "codes/10_stage7_crossyear.py",
+      "new_path": "codes/10_stage7_crossyear.py"
+    },
+    {
+      "archive": "Naoki_Stage7_Adaptive_Onset.zip",
+      "original": "codes/09_run_onset.py",
+      "new_path": "codes/09_run_onset.py"
+    },
+    {
+      "archive": "Naoki_Stage7_Adaptive_Onset.zip",
+      "original": "README_STAGE7.md",
+      "new_path": "docs/stage_notes/stage07_README_STAGE7.md"
+    },
+    {
+      "archive": "Naoki_Stage7_Adaptive_Onset.zip",
+      "original": "tests/test_stage7.py",
+      "new_path": "tests/test_stage7.py"
+    },
+    {
+      "archive": "Naoki_Stage8_Conservative_Selector.zip",
+      "original": "codes/12_compare_stage8.py",
+      "new_path": "codes/12_compare_stage8.py"
+    },
+    {
+      "archive": "Naoki_Stage8_Conservative_Selector.zip",
+      "original": "codes/stage8_common.py",
+      "new_path": "codes/stage8_common.py"
+    },
+    {
+      "archive": "Naoki_Stage8_Conservative_Selector.zip",
+      "original": "codes/11_conservative_selector.py",
+      "new_path": "codes/11_conservative_selector.py"
+    },
+    {
+      "archive": "Naoki_Stage8_Conservative_Selector.zip",
+      "original": "tests/test_stage8.py",
+      "new_path": "tests/test_stage8.py"
+    },
+    {
+      "archive": "Naoki_Stage8_Conservative_Selector.zip",
+      "original": "README_STAGE8.md",
+      "new_path": "docs/stage_notes/stage08_README_STAGE8.md"
+    },
+    {
+      "archive": "Naoki_Stage8_Conservative_Selector.zip",
+      "original": "run_stage8_all.cmd",
+      "new_path": "docs/historical_windows_runners/stage08_run_stage8_all.cmd"
+    },
+    {
+      "archive": "Naoki_Stage9_Mpox_External_Validation.zip",
+      "original": "README_STAGE9.md",
+      "new_path": "docs/stage_notes/stage09_README_STAGE9.md"
+    },
+    {
+      "archive": "Naoki_Stage9_Mpox_External_Validation.zip",
+      "original": "codes/13_prepare_mpox.py",
+      "new_path": "codes/13_prepare_mpox.py"
+    },
+    {
+      "archive": "Naoki_Stage9_Mpox_External_Validation.zip",
+      "original": "codes/14_stage9_report.py",
+      "new_path": "codes/14_stage9_report.py"
+    },
+    {
+      "archive": "Naoki_Stage9_Mpox_External_Validation.zip",
+      "original": "run_stage9_full.cmd",
+      "new_path": "docs/historical_windows_runners/stage09_run_stage9_full.cmd"
+    },
+    {
+      "archive": "Naoki_Stage9_Mpox_External_Validation.zip",
+      "original": "run_stage9_preflight.cmd",
+      "new_path": "docs/historical_windows_runners/stage09_run_stage9_preflight.cmd"
+    },
+    {
+      "archive": "Naoki_Stage9_Mpox_External_Validation.zip",
+      "original": "tests/test_stage9.py",
+      "new_path": "tests/test_stage9.py"
+    },
+    {
+      "archive": "Naoki_Stage10_Weekday_Weekly_Validation.zip",
+      "original": "README_STAGE10.md",
+      "new_path": "docs/stage_notes/stage10_README_STAGE10.md"
+    },
+    {
+      "archive": "Naoki_Stage10_Weekday_Weekly_Validation.zip",
+      "original": "codes/15_stage10_preflight.py",
+      "new_path": "codes/15_stage10_preflight.py"
+    },
+    {
+      "archive": "Naoki_Stage10_Weekday_Weekly_Validation.zip",
+      "original": "codes/16_stage10_weekly.py",
+      "new_path": "codes/16_stage10_weekly.py"
+    },
+    {
+      "archive": "Naoki_Stage10_Weekday_Weekly_Validation.zip",
+      "original": "codes/17_stage10_weekday_runner.py",
+      "new_path": "codes/17_stage10_weekday_runner.py"
+    },
+    {
+      "archive": "Naoki_Stage10_Weekday_Weekly_Validation.zip",
+      "original": "codes/18_stage10_weekday_report.py",
+      "new_path": "codes/18_stage10_weekday_report.py"
+    },
+    {
+      "archive": "Naoki_Stage10_Weekday_Weekly_Validation.zip",
+      "original": "run_stage10_daily_baselines.cmd",
+      "new_path": "docs/historical_windows_runners/stage10_run_stage10_daily_baselines.cmd"
+    },
+    {
+      "archive": "Naoki_Stage10_Weekday_Weekly_Validation.zip",
+      "original": "run_stage10_daily_full.cmd",
+      "new_path": "docs/historical_windows_runners/stage10_run_stage10_daily_full.cmd"
+    },
+    {
+      "archive": "Naoki_Stage10_Weekday_Weekly_Validation.zip",
+      "original": "run_stage10_preflight.cmd",
+      "new_path": "docs/historical_windows_runners/stage10_run_stage10_preflight.cmd"
+    },
+    {
+      "archive": "Naoki_Stage10_Weekday_Weekly_Validation.zip",
+      "original": "tests/test_stage10.py",
+      "new_path": "tests/test_stage10.py"
+    },
+    {
+      "archive": "Naoki_Stage11_Final_Weekly_Regimes.zip",
+      "original": "README_STAGE11.md",
+      "new_path": "docs/stage_notes/stage11_README_STAGE11.md"
+    },
+    {
+      "archive": "Naoki_Stage11_Final_Weekly_Regimes.zip",
+      "original": "run_stage11_final.cmd",
+      "new_path": "docs/historical_windows_runners/stage11_run_stage11_final.cmd"
+    },
+    {
+      "archive": "Naoki_Stage11_Final_Weekly_Regimes.zip",
+      "original": "codes/19_stage11_weekly_regimes.py",
+      "new_path": "codes/19_stage11_weekly_regimes.py"
+    },
+    {
+      "archive": "Naoki_Stage11_Final_Weekly_Regimes.zip",
+      "original": "results/weekly_regime_metrics.csv",
+      "new_path": "results/published/weekly_stage11/weekly_regime_metrics.csv"
+    },
+    {
+      "archive": "Naoki_Stage11_Final_Weekly_Regimes.zip",
+      "original": "results/complete_weeks_from_user_upload.csv",
+      "new_path": "results/published/weekly_stage11/complete_weeks_from_user_upload.csv"
+    },
+    {
+      "archive": "Naoki_Stage11_Final_Weekly_Regimes.zip",
+      "original": "results/weekly_overall_metrics.csv",
+      "new_path": "results/published/weekly_stage11/weekly_overall_metrics.csv"
+    },
+    {
+      "archive": "Naoki_Stage11_Final_Weekly_Regimes.zip",
+      "original": "results/weekly_matched_history_sensitivity.csv",
+      "new_path": "results/published/weekly_stage11/weekly_matched_history_sensitivity.csv"
+    },
+    {
+      "archive": "Naoki_Stage11_Final_Weekly_Regimes.zip",
+      "original": "results/weekly_regime_forecasts.csv",
+      "new_path": "results/published/weekly_stage11/weekly_regime_forecasts.csv"
+    },
+    {
+      "archive": "Naoki_Stage11_Final_Weekly_Regimes.zip",
+      "original": "results/audit.json",
+      "new_path": "results/published/weekly_stage11/audit.json"
+    }
+  ]
+}

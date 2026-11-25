@@ -1,0 +1,11 @@
+{
+  "n_COVID_full_model_history_metric_rows": 360,
+  "n_COVID_matched_control_metric_rows": 105,
+  "n_daily_mpox_matched_records": 2184,
+  "n_mpox_unique_origins": 77,
+  "mpox_predictions_checked_against_original_reported_case_counts": true,
+  "n_weekly_evaluation_origins": 24,
+  "block_bootstrap_replicates": 2500,
+  "bootstrap_unit": "forecast origin (seeds grouped in per-origin MSE)",
+  "bootstrap_warning": "Exploratory intervals from previously inspected datasets; no correction for multiple comparisons; not independent confirmatory validation"
+}
