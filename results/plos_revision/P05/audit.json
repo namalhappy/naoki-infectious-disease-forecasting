@@ -1,0 +1,16 @@
+{
+  "status": "COMPLETE",
+  "inputs": {
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\plos_revision\\P06B\\20261204_153055_976245\\P02\\evaluation_forecasts.csv": "7a94bdf9d5d0769af74a3a4b8eba3889a940d209f8a9cc3be4ce3b29018738c8",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\plos_revision\\P06B\\20261204_153055_976245\\P04\\ets_forecasts.csv": "00fbe31be1e88528c2a1202c4bd5c5a537f75a4374e3e42d161bc22803e17d61"
+  },
+  "ensemble_configurations": 84,
+  "ensemble_forecasts": 10858,
+  "combined_forecasts": 33566,
+  "metric_rows": 2536,
+  "bootstrap_rows": 29736,
+  "skipped": [],
+  "reps": 5000,
+  "seed": 20261203,
+  "design": "Fixed equal weights over specified members; no performance-based weights; strict full-grid matching; raw primary, clipping sensitivity after averaging; pointwise paired moving-block intervals, not multiplicity adjusted. Configurations specified after inspecting previous results; exploratory."
+}

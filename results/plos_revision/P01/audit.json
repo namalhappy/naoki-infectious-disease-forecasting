@@ -1,0 +1,47 @@
+{
+  "archives": [
+    {
+      "year": 2020,
+      "source": "C:\\Users\\namal\\My Drive\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\published\\covid\\2020\\neural\\forecasts.csv",
+      "sha256": "2e935a59c5d2c007fa2fb30318b766448a996159d81fa7d0251aafdbd6c6654c",
+      "rows": 8400,
+      "origins": 21,
+      "ensemble_groups": 1680,
+      "negative_seed_predictions": 0,
+      "duplicate_rows": 0,
+      "incomplete_groups": 0
+    },
+    {
+      "year": 2021,
+      "source": "C:\\Users\\namal\\My Drive\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\published\\covid\\2021\\neural\\forecasts.csv",
+      "sha256": "177ffb6ae35847feaf3e18c5fede0e9ee655f8095e27008dae9f02bb2c2ed16a",
+      "rows": 13600,
+      "origins": 34,
+      "ensemble_groups": 2720,
+      "negative_seed_predictions": 355,
+      "duplicate_rows": 0,
+      "incomplete_groups": 0
+    },
+    {
+      "year": 2022,
+      "source": "C:\\Users\\namal\\My Drive\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\published\\covid\\2022\\neural\\forecasts.csv",
+      "sha256": "343b6a22a3117aafd5f2c6218bc236fd90a922ce86c425ae8dd6517fa421105e",
+      "rows": 6000,
+      "origins": 15,
+      "ensemble_groups": 1200,
+      "negative_seed_predictions": 39,
+      "duplicate_rows": 0,
+      "incomplete_groups": 0
+    }
+  ],
+  "rows": 28000,
+  "ensemble_predictions": 5600,
+  "configurations": 240,
+  "negative_ensemble_predictions": 68,
+  "notes": [
+    "Primary analysis preserves archived raw predictions. Clipped ensemble sensitivity clips after averaging.",
+    "Severe underprediction rate denominator includes only actual >=10.",
+    "Best configurations are retrospective minima, not operational selections.",
+    "No MASE or baseline skill computed: training observations and matched baseline forecasts required."
+  ]
+}

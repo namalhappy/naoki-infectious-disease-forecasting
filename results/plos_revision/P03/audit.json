@@ -1,0 +1,20 @@
+{
+  "status": "COMPLETE_AVAILABLE_PAIRS",
+  "input": "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\plos_revision\\P06B\\20261204_153055_976245\\P02\\evaluation_forecasts.csv",
+  "input_sha256": "7a94bdf9d5d0769af74a3a4b8eba3889a940d209f8a9cc3be4ce3b29018738c8",
+  "input_records": 13672,
+  "comparison_horizon_pairs": 1322,
+  "bootstrap_rows": 39660,
+  "skipped": 0,
+  "missing": [],
+  "seed": 20261203,
+  "reps": 5000,
+  "design": "Paired noncircular moving-block percentile bootstrap, ordered forecast origins, common complete target grids; no refitting. Positive values favor candidate. Raw primary; clipping sensitivity. Daily Mpox blocks 7/14/21 origins; weekly-spaced blocks 2/3/4 origins. Shared indices for equal date grids.",
+  "limitations": [
+    "Exploratory pointwise 95% intervals; no multiplicity adjustment or prospective validation.",
+    "Small origin counts, epidemic nonstationarity, block choice and overlapping targets limit inferential precision.",
+    "No inference from aggregate-only statistical metrics; no fabricated baseline forecasts.",
+    "Severe-underprediction contrast uses common actual>=10 denominator in each resample; conditional on eligible origins.",
+    "Intervals condition on archived fitted forecasts and do not include refitting or surveillance revision uncertainty."
+  ]
+}

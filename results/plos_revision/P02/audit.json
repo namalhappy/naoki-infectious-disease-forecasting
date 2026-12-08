@@ -1,0 +1,49 @@
+{
+  "inputs": {
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\plos_revision\\P01\\ensemble_forecasts.csv": "514903b433f18cd1cabaadb04df9b3bd35b1718e9cd2445e9e6a9402f2c4ec40",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\data\\COVID-19\\newly_confirmed_cases_daily.csv": "489cc4370a45b5e9784d318db699d94744869d27303a72b9f985ad1b13330feb",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\recovered_statistical\\20261204_153055_976245\\2020\\statistical\\forecasts.csv": "2d945613d85ff99075f54ce17459e2be3d1984e75e4c92253ada5f93a0daf948",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\published\\covid\\2020\\adaptive_27\\forecast.csv": "a6f4007ab878d96a0c9ac20caef80918968987d4fc1f504f5ae8f02b4d3777c6",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\published\\covid\\2020\\adaptive_conservative\\decisions.csv": "fdf56c2f6e4a8ff4adcef612c15bd2a8433898c5215c1524897472ee643ee915",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\recovered_statistical\\20261204_153055_976245\\2021\\statistical\\forecasts.csv": "0bad28ae2539b063aa62badacc9ad38070fe182d326dc7a31e72d8b777b2b626",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\published\\covid\\2021\\adaptive_27\\forecast.csv": "e91cb8babcc25c376a91d1ce63cd1fbcdb1fe21238d5aafa1e8e2f6dda620720",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\published\\covid\\2021\\adaptive_conservative\\decisions.csv": "ef27d17756c569e66825f972f000f6273beb7feedf592f9c91a454e6a2786519",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\results\\statistical_quick\\forecasts.csv": "803a369eebc60a8bc73748c14daac8e4694915ed244cac0535719ba1a4b9f438",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\published\\covid\\2022\\adaptive_27\\forecast.csv": "acf3dae70cb490e3f2a843b375bbf15c010ceb63f133a57ca3359ee646707ae6",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\published\\covid\\2022\\adaptive_conservative\\decisions.csv": "de3904796b775b11735f7835e932fe83a5206853d60089104e42ea53d6f232b5",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\data\\processed\\mpox_world_2022_daily_reported_cases.csv": "86f5d9aa6ae597f682bb6b17e9fa3d63c9cc5e0d3a0b4e1205df11bcd6b8251c",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\published\\mpox\\world_2022\\day_of_week\\matched_forecasts.csv": "b4661a7a34d00be53f399900f20e27fa5ebb4845dfd4867a81da56d3f4c0b27a",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\published\\mpox\\world_2022\\weekly\\weekly_regime_forecasts.csv": "6964e10a36e3dabd1db8bd7bcdb4b737814e330a1dafa626ec5af83b629e6c90"
+  },
+  "warnings": [
+    "MHLW target agreement checked; exact historical file identity still requires author confirmation unless original source hash is available."
+  ],
+  "covid": {
+    "2020": {
+      "origins": 21,
+      "statistical_archive": "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\recovered_statistical\\20261204_153055_976245\\2020\\statistical\\forecasts.csv",
+      "mhlw_available": true
+    },
+    "2021": {
+      "origins": 34,
+      "statistical_archive": "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\recovered_statistical\\20261204_153055_976245\\2021\\statistical\\forecasts.csv",
+      "mhlw_available": true
+    },
+    "2022": {
+      "origins": 15,
+      "statistical_archive": "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\results\\statistical_quick\\forecasts.csv",
+      "mhlw_available": true
+    }
+  },
+  "design": {
+    "COVID_MASE": "common trailing 120 days, lag 7, origin-specific denominator",
+    "Mpox_daily_MASE": "common trailing 60 days, lag 7",
+    "Mpox_weekly_MASE": "trailing 8 weeks, lag 1",
+    "skill": "1 - model error / baseline error on identical origin-target pairs",
+    "zero_scale": "strict MASE missing if any origin scale is zero/missing; valid count reported",
+    "primary": "raw archived predictions; clipping is separate sensitivity",
+    "retrospective": "no model selection or refit"
+  },
+  "status": "COMPLETE_ARCHIVE_EVALUATION",
+  "metric_rows": 1044
+}

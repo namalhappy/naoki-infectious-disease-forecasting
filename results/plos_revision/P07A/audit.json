@@ -1,0 +1,11 @@
+{
+  "status": "COMPLETE_P06_FIGURES",
+  "source": {
+    "audit.json": "c705f085e35edcbf9807554292735a240c025a59226a719af41e91bccf16104f",
+    "metrics.csv": "93651d843ad7de35ac6f2b57cf58a5c42544c1c846c97a438b34707be89e694c",
+    "paired_bootstrap.csv": "ba8a0ea5dd9a7198cfbed5484f0e87f9bc4b91eb68f388ece902fd7e8859204b",
+    "forecasts.csv": "0611dc278140e78e4dbbc1ffe5cd85d9b8d7de4460b53d3af8337ce3ab17a40b"
+  },
+  "fixed_history_days": 60,
+  "interpretation": "Raw forecast primary; intervals pointwise and exploratory. Best configurations retrospective; exact ties retained. Mpox countries contribute to global aggregate. These figures do not resolve missing original Japan 2020/2021 ARIMA/SARIMA archives."
+}

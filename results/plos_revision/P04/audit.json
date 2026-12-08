@@ -1,0 +1,95 @@
+{
+  "inputs": {
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\plos_revision\\P06B\\20261204_153055_976245\\P02\\evaluation_forecasts.csv": "7a94bdf9d5d0769af74a3a4b8eba3889a940d209f8a9cc3be4ce3b29018738c8",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\data\\processed\\mpox_world_2022_daily_reported_cases.csv": "86f5d9aa6ae597f682bb6b17e9fa3d63c9cc5e0d3a0b4e1205df11bcd6b8251c",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\data\\COVID-19\\newly_confirmed_cases_daily.csv": "489cc4370a45b5e9784d318db699d94744869d27303a72b9f985ad1b13330feb"
+  },
+  "missing": [],
+  "fits": {
+    "COVID_2020_full_grid": {
+      "origins": 21,
+      "histories": [
+        30,
+        60,
+        90,
+        120
+      ],
+      "models": [
+        "SES",
+        "Holt",
+        "Holt_damped",
+        "ETS_add_weekday",
+        "ETS_damped_weekday"
+      ]
+    },
+    "COVID_2021_full_grid": {
+      "origins": 34,
+      "histories": [
+        30,
+        60,
+        90,
+        120
+      ],
+      "models": [
+        "SES",
+        "Holt",
+        "Holt_damped",
+        "ETS_add_weekday",
+        "ETS_damped_weekday"
+      ]
+    },
+    "COVID_2022_full_grid": {
+      "origins": 15,
+      "histories": [
+        30,
+        60,
+        90,
+        120
+      ],
+      "models": [
+        "SES",
+        "Holt",
+        "Holt_damped",
+        "ETS_add_weekday",
+        "ETS_damped_weekday"
+      ]
+    },
+    "Mpox_daily_matched": {
+      "origins": 77,
+      "histories": [
+        60
+      ],
+      "models": [
+        "SES",
+        "Holt",
+        "Holt_damped",
+        "ETS_add_weekday",
+        "ETS_damped_weekday"
+      ]
+    },
+    "Mpox_weekly_8week": {
+      "origins": 24,
+      "histories": [
+        8
+      ],
+      "models": [
+        "SES",
+        "Holt",
+        "Holt_damped"
+      ]
+    }
+  },
+  "status": "COMPLETE",
+  "fit_status": {
+    "ok": 1857
+  },
+  "forecast_records": 9036,
+  "metric_rows": 668,
+  "incomplete_metric_rows": 0,
+  "design": "Fixed additive Holt-Winters specifications; optimized only inside each historical window. Raw primary; clipping sensitivity; failed/nonconverged fits excluded and incomplete full-grid metrics withheld. Weekly models nonseasonal; no annual season estimated from 8 weeks.",
+  "limitations": [
+    "No current-vintage replacement for original MHLW.",
+    "Retrospective benchmark, not untouched test.",
+    "Matching archived target values does not prove exact raw-file identity."
+  ]
+}

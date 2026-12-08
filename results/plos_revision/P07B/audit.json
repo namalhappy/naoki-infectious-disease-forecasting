@@ -1,0 +1,21 @@
+{
+  "status": "COMPLETE",
+  "input_sha256": {
+    "P01.zip": "8a8ad0a98850969708ca5290263b82a6d3905dc410789a8168b8834f578eed32",
+    "P06B_20261204_153055_976245.zip": "2d8527621f645bd97a6c6b3030ced8b7866c915f12a00695cd95e084d397ce69",
+    "P06.zip": "d86e1ce9cef58a766a73e507556108fb51b7980af23e1e859a7baf2fedf62752"
+  },
+  "forecast_rows": 33566,
+  "raw_metrics_independently_checked": 1268,
+  "refit_metric_rows": 80,
+  "fixed_bootstrap_rows": 2012,
+  "bootstrap_reps": 5000,
+  "bootstrap_seed": 20261204,
+  "notes": [
+    "Original predictions raw; nonnegative clipping is a sensitivity.",
+    "Fixed 60 days for daily fitted models and 8 weeks for weekly models; history=0 is an archived identifier for fixed naive/adaptive and daily Mpox h60 methods.",
+    "Retrospective minima are descriptive, including ties; no prospective model selection.",
+    "Pointwise noncircular moving-block intervals conditional on forecasts; 3 weekly-spaced or 14 daily origins; no multiplicity adjustment.",
+    "MHLW exact original file identity requires author confirmation. P06 Mpox geographic replication is not independent of global aggregate."
+  ]
+}

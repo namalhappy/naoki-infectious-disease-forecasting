@@ -1,0 +1,157 @@
+{
+  "mode": "full",
+  "inputs": {
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\data\\COVID-19\\time_series_covid19_confirmed_global.csv": "9fa8640bc9cd8fb7b12ce2c094d15a142fccdd1824aa736b7dee2c6b1fe0548d",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\data\\Mpox\\raw\\owid_monkeypox_snapshot.csv": "2764761fd455f9fb295101129b10e37cf1f4e7acf1ae3c779b6f6d2b25b2c927",
+    "E:\\JAMSTEC\\Colabs\\Hoshino\\Naoki\\Github\\results\\plos_revision\\P02\\evaluation_forecasts.csv": "6ddcf54e43c5f5b002ee8279943b21f6d99b8bc2746159d2fa0445494ba2412d"
+  },
+  "settings": {
+    "seeds": [
+      42,
+      123,
+      2026,
+      7,
+      314
+    ],
+    "families": [
+      "RNN",
+      "LSTM"
+    ],
+    "epochs": 200,
+    "window": 7,
+    "hidden": 64,
+    "batch_size": 16,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "dropout": 0,
+    "ARIMA_search": "quick",
+    "maxiter": 80,
+    "bootstrap_reps": 5000
+  },
+  "qc": [
+    {
+      "scope": "COVID_South_Korea_2020",
+      "source_start": "2020-01-23",
+      "source_end": "2020-11-20",
+      "source_days": 303,
+      "origins": 15,
+      "targets": 75,
+      "first_origin": "2020-07-29",
+      "last_origin": "2020-11-04",
+      "last_target": "2020-11-18",
+      "history": [
+        30,
+        60,
+        90,
+        120
+      ],
+      "zero_days": 13,
+      "horizon_counts": {
+        "1": 15,
+        "3": 15,
+        "5": 15,
+        "7": 15,
+        "14": 15
+      }
+    },
+    {
+      "scope": "COVID_United_Kingdom_2020",
+      "source_start": "2020-01-23",
+      "source_end": "2020-11-20",
+      "source_days": 303,
+      "origins": 15,
+      "targets": 75,
+      "first_origin": "2020-07-29",
+      "last_origin": "2020-11-04",
+      "last_target": "2020-11-18",
+      "history": [
+        30,
+        60,
+        90,
+        120
+      ],
+      "zero_days": 18,
+      "horizon_counts": {
+        "1": 15,
+        "3": 15,
+        "5": 15,
+        "7": 15,
+        "14": 15
+      }
+    },
+    {
+      "scope": "Mpox_United_States_2022",
+      "source_start": "2022-05-09",
+      "source_end": "2022-12-31",
+      "source_days": 237,
+      "origins": 77,
+      "targets": 364,
+      "first_origin": "2022-10-02",
+      "last_origin": "2022-12-17",
+      "last_target": "2022-12-31",
+      "history": [
+        60
+      ],
+      "zero_days": 203,
+      "horizon_counts": {
+        "1": 77,
+        "3": 77,
+        "5": 77,
+        "7": 70,
+        "14": 63
+      }
+    },
+    {
+      "scope": "Mpox_Brazil_2022",
+      "source_start": "2022-05-09",
+      "source_end": "2022-12-31",
+      "source_days": 237,
+      "origins": 77,
+      "targets": 364,
+      "first_origin": "2022-10-02",
+      "last_origin": "2022-12-17",
+      "last_target": "2022-12-31",
+      "history": [
+        60
+      ],
+      "zero_days": 203,
+      "horizon_counts": {
+        "1": 77,
+        "3": 77,
+        "5": 77,
+        "7": 70,
+        "14": 63
+      }
+    }
+  ],
+  "limitations": [
+    "Retrospective geographic replication, not prospective validation.",
+    "US/Brazil contribute to World Mpox aggregate and are not independent of original data.",
+    "COVID-19 uses truncated 2020 grid and UK national row only; surveillance sources differ from Japan MHLW.",
+    "Representative neural families RNN/LSTM only; no architecture search on replication targets.",
+    "Fixed origin-specific scale: trailing 120 days COVID, 60 days Mpox, lag 7."
+  ],
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "torch": "2.14.1+cu132",
+    "statsmodels": "0.14.6",
+    "device": "cuda"
+  },
+  "code_hashes": {
+    "P06_external_replication.py": "a2045f743c26e3794ecaea1418368b6384e89008e0e7170c810c2072fe85a719",
+    "03_run_statistical.py": "0a69e910814082eeec1002fe0821e0826ea116ada8d791c780bda81ccb7f19e0",
+    "04_run_neural.py": "4d1786832173ebf0bbdbdffac69552aaf287af7aa5b3ed96b8afec0cf19bc615",
+    "P04_ets_holt.py": "8efaa01cceb648d988b332eb3e8dad5f9daaabe00abc8d786e7c138ce7ef7aa2",
+    "02_run_baselines.py": "6656b61b04557c86dd0a774846123245227fc56097c24dbac942ed21db139f30",
+    "common.py": "bcb8c56fb2e47649be5d12722a3f229898171dd6828f0aa8afd7c946b54815f8"
+  },
+  "status": "COMPLETE",
+  "forecast_rows": 18592,
+  "seed_rows": 13280,
+  "fit_status": {
+    "ok": 4658
+  },
+  "incomplete_metric_rows": 0
+}
